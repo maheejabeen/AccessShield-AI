@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: accessshield-backend
+  config:
+    import: optional:file:./config/local-secrets.properties
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/accessshield_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+app:
+  security:
+    # Values come from env vars, or from config/local-secrets.properties (auto-generated on first run).
+    jwt:
+      secret: ${JWT_SECRET:}
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:30}
+      issuer: accessshield-ai
+    encryption-key: ${APP_ENCRYPTION_KEY:}
+    # Only enable when running behind a trusted reverse proxy / load balancer.
+    trust-forwarded-headers: ${TRUST_FORWARDED_HEADERS:false}
+    cors-allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  detection:
+    # Time zone used for the "unusual login time" rule.
+    timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  breach-check:
+    # Uses the Have I Been Pwned "Pwned Passwords" k-anonymity range API.
+    # Only the first 5 characters of a SHA-1 hash are ever sent. Passwords are never sent or stored.
+    enabled: ${BREACH_CHECK_ENABLED:true}
+    api-url: https://api.pwnedpasswords.com/range/
+    timeout-seconds: 4
+  seed:
+    # Creates demo admin + employee accounts on first start. Set to false in production.
+    demo-users: ${SEED_DEMO_USERS:true}
+    admin-password: "${ADMIN_PASSWORD:Shield#Ops2026!}"
+    employee-password: "${EMPLOYEE_PASSWORD:Secure#Desk2026!}"
+
+logging:
+  level:
+    root: INFO
+    com.accessshield: INFO

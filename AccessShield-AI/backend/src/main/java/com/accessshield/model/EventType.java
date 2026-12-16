@@ -1,0 +1,52 @@
+package com.accessshield.model;
+
+/** Every kind of security event AccessShield records. */
+public enum EventType {
+    // Authentication
+    USER_REGISTERED,
+    LOGIN_SUCCESS,
+    LOGIN_FAILURE,
+    MFA_FAILURE,
+    MFA_ENABLED,
+    MFA_DISABLED,
+    LOGOUT,
+    PASSWORD_CHANGED,
+    PASSWORD_RESET_BY_ADMIN,
+    ACCOUNT_LOCKED,
+    ACCOUNT_UNLOCKED,
+    ACCOUNT_SUSPENDED,
+    ACCOUNT_ACTIVATED,
+    ROLE_CHANGED,
+    RULE_CHANGED,
+
+    // Detection results
+    BRUTE_FORCE_DETECTED,
+    CREDENTIAL_STUFFING_DETECTED,
+    NEW_DEVICE_LOGIN,
+    UNUSUAL_TIME_LOGIN,
+    POSSIBLE_ACCOUNT_COMPROMISE,
+
+    // Tokens and sessions
+    INVALID_TOKEN,
+    EXPIRED_TOKEN,
+    REVOKED_SESSION_USE,
+    SESSION_REVOKED,
+    TOKEN_ABUSE_DETECTED,
+
+    // Access control
+    UNAUTHENTICATED_ACCESS,
+    PRIVILEGE_ESCALATION_ATTEMPT,
+    RESOURCE_ACCESS,
+
+    // API protection
+    RATE_LIMIT_EXCEEDED,
+    SQL_INJECTION_ATTEMPT,
+    XSS_ATTEMPT,
+
+    // Phishing and credentials
+    PHISHING_DETECTED,
+    CREDENTIAL_EXPOSURE,
+
+    // Lab
+    SIMULATION_RUN
+}
